@@ -1,7 +1,7 @@
 package edu.byu.cs.sonar;
 
-import java.io.FileNotFoundException;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Objects;
@@ -13,7 +13,7 @@ import java.util.function.Function;
  */
 class CustomFileReader {
     /**
-     * The scanner that will read the dictionary
+     * The path to the dictionary file
      */
     private final String path;
 
@@ -109,8 +109,7 @@ class CustomFileReader {
     }
 
     /**
-     * This is a private getter since only this class will
-     * make use of it
+     * This is a private getter that returns the number of words read.
      *
      * @return the number of words in the dictionary
      */
@@ -119,9 +118,12 @@ class CustomFileReader {
     }
 
     /**
-     * This is another private getter
+     * Runs an action with a scanner for this file, then closes the scanner.
      *
-     * @return the number of words in the dictionary
+     * @param <T> the result type
+     * @param action the operation to perform with the scanner
+     * @return the result of the action
+     * @throws FileNotFoundException if the file cannot be opened
      */
     private <T> T withScanner(final Function<Scanner, T> action) throws FileNotFoundException {
         try (Scanner scanner = new Scanner(new File(path), StandardCharsets.UTF_8.name()).useLocale(Locale.US)) {
