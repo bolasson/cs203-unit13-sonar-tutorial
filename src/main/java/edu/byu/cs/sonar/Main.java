@@ -1,6 +1,7 @@
 package edu.byu.cs.sonar;
 
 import java.io.FileNotFoundException;
+import java.util.Locale;
 
 /**
  * This program has the same functionality of last week's program.
@@ -28,7 +29,7 @@ class Main {
             for (int i = 0; i < numberOfWords; i++) {
                 final int howManyWords = reader1.howManyWordsInFile();
                 final String wordFromIndex = reader2.returnThatWord(howManyWords);
-                final CharSequence firstLetter = wordFromIndex.substring(0, 1).toLowerCase();
+                final CharSequence firstLetter = wordFromIndex.substring(0, 1).toLowerCase(Locale.US);
                 reader3.findNewWord(firstLetter);
             }
 
@@ -37,7 +38,7 @@ class Main {
 
             System.out.println(reader1.getNewSentence());
         } catch (FileNotFoundException exception) {
-            System.out.println("Unable to read one of the input files: " + exception.getMessage());
+            System.err.println("Did not find dictionary file. " + exception.getMessage());
         }
     }
 }

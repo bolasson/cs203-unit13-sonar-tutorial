@@ -16,6 +16,8 @@
 
         <!-- Sonar specific properties -->
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+        <sonar.organization>bolasson</sonar.organization>
+        <sonar.projectKey>bolasson_cs203-unit13-sonar-tutorial</sonar.projectKey>
 
         <!-- Dependency versions used below -->
         <jacoco.version>0.8.14</jacoco.version>
