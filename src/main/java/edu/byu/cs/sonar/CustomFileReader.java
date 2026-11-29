@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Scanner;
+import java.util.function.Function;
 
 /**
  * This is a class that will handle the file reading
@@ -42,13 +43,13 @@ class CustomFileReader {
      * @return how many words in the file
      */
     int howManyWordsInFile() throws FileNotFoundException {
-        try (Scanner scanner = getScanner()) {
+        return withScanner(scanner -> {
             while (scanner.hasNext()) {
                 scanner.next();
                 count++;
             }
-        }
-        return count;
+            return count;
+        });
     }
 
     /**
@@ -58,16 +59,16 @@ class CustomFileReader {
      * @return correct word
      */
     String returnThatWord(final int index) throws FileNotFoundException {
-        String returnWord = "";
-        try (Scanner scanner = getScanner()) {
+        return withScanner(scanner -> {
+            String returnWord = "";
             for (int i = 0; i < index; i++) {
                 if (!scanner.hasNext()) {
                     return "";
                 }
                 returnWord = scanner.next();
             }
-        }
-        return returnWord;
+            return returnWord;
+        });
     }
 
     /**
@@ -77,15 +78,16 @@ class CustomFileReader {
      * @param letter eventually will be the character we are looking for in the word
      */
     void findNewWord(final CharSequence letter) throws FileNotFoundException {
-        try (Scanner scanner = getScanner()) {
+        withScanner(scanner -> {
             while (scanner.hasNext()) {
                 final String word = scanner.next();
                 if (word.contains(letter)) {
                     newSentence = newSentence + word + " ";
-                    return;
+                    return null;
                 }
             }
-        }
+            return null;
+        });
     }
 
     /**
@@ -121,8 +123,10 @@ class CustomFileReader {
      *
      * @return the number of words in the dictionary
      */
-    private Scanner getScanner() throws FileNotFoundException {
-        return new Scanner(new File(path), StandardCharsets.UTF_8.name()).useLocale(Locale.US);
+    private <T> T withScanner(final Function<Scanner, T> action) throws FileNotFoundException {
+        try (Scanner scanner = new Scanner(new File(path), StandardCharsets.UTF_8.name()).useLocale(Locale.US)) {
+            return action.apply(scanner);
+        }
     }
 
     private String getPath() {
